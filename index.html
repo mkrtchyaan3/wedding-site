@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Մացո & Աննա</title>
+
+<style>
+
+/* COLORS */
+
+:root {
+
+--beige: #f5efe6;
+--black: #1a1a1a;
+--white: #ffffff;
+
+}
+
+/* BODY */
+
+body {
+
+margin: 0;
+font-family: "Playfair Display", serif;
+
+color: var(--black);
+
+}
+
+/* HERO */
+
+.hero {
+
+height: 100vh;
+
+background:
+url("images/cover.jpg")
+center/cover no-repeat;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+text-align: center;
+color: white;
+
+}
+
+.hero h1 {
+
+font-size: 60px;
+letter-spacing: 3px;
+
+}
+
+.hero p {
+
+font-size: 26px;
+
+}
+
+/* SECTION */
+
+.section {
+
+padding: 80px 20px;
+text-align: center;
+
+}
+
+.beige {
+
+background: var(--beige);
+
+}
+
+.title {
+
+font-size: 36px;
+margin-bottom: 30px;
+
+}
+
+/* DETAILS */
+
+.details p {
+
+font-size: 20px;
+margin: 10px 0;
+
+}
+
+/* TIMELINE */
+
+.timeline {
+
+position: relative;
+max-width: 600px;
+margin: auto;
+
+}
+
+.timeline::before {
+
+content: "";
+position: absolute;
+
+left: 20px;
+top: 0;
+bottom: 0;
+
+width: 2px;
+background: black;
+
+}
+
+.timeline-item {
+
+display: flex;
+margin-bottom: 40px;
+position: relative;
+
+}
+
+.circle {
+
+width: 12px;
+height: 12px;
+
+background: black;
+
+border-radius: 50%;
+
+position: absolute;
+
+left: 14px;
+top: 5px;
+
+}
+
+.content {
+
+margin-left: 40px;
+text-align: left;
+
+}
+
+.time {
+
+font-weight: bold;
+
+}
+
+/* GALLERY */
+
+.gallery {
+
+display: grid;
+
+grid-template-columns:
+repeat(auto-fit,
+minmax(220px,1fr));
+
+gap: 15px;
+
+}
+
+.gallery img {
+
+width: 100%;
+border-radius: 10px;
+
+}
+
+/* RSVP */
+
+input, select {
+
+padding: 12px;
+margin: 10px;
+
+width: 260px;
+
+}
+
+button {
+
+padding: 12px 25px;
+
+background: black;
+color: white;
+
+border: none;
+
+cursor: pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+Մացո & Աննա
+</h1>
+
+<p>
+03 Նոյեմբեր 2026
+</p>
+
+</div>
+
+</section>
+
+<!-- DETAILS -->
+
+<section class="section beige">
+
+<h2 class="title">
+Մանրամասներ
+</h2>
+
+<div class="details">
+
+<p>
+📅 Նոյեմբերի 3, 2026
+</p>
+
+<p>
+📍 Նոր Դվին
+</p>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="section">
+
+<h2 class="title">
+Ժամանակացույց
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<div class="circle"></div>
+
+<div class="content">
+
+<span class="time">
+11:00
+</span>
+
+<p>
+Փեսայի տուն
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="circle"></div>
+
+<div class="content">
+
+<span class="time">
+12:30
+</span>
+
+<p>
+Հարսի տուն
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="circle"></div>
+
+<div class="content">
+
+<span class="time">
+14:00
+</span>
+
+<p>
+Սուրբ Գայանե եկեղեցի
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="circle"></div>
+
+<div class="content">
+
+<span class="time">
+17:00
+</span>
+
+<p>
+Նոր Դվին
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section beige">
+
+<h2 class="title">
+Մեր նկարները
+</h2>
+
+<div class="gallery">
+
+<img src="images/img1.jpg">
+
+<img src="images/img2.jpg">
+
+</div>
+
+</section>
+
+<!-- RSVP -->
+
+<section class="section">
+
+<h2 class="title">
+Հաստատել մասնակցությունը
+</h2>
+
+<form id="rsvpForm">
+
+<input
+type="text"
+name="name"
+placeholder="Ձեր անունը"
+required>
+
+<br>
+
+<select name="status">
+
+<option value="Գալու եմ">
+Գալու եմ
+</option>
+
+<option value="Չեմ գալու">
+Չեմ գալու
+</option>
+
+</select>
+
+<br>
+
+<button type="submit">
+Ուղարկել
+</button>
+
+</form>
+
+<p id="message"></p>
+
+</section>
+
+<script>
+
+document
+.getElementById("rsvpForm")
+.addEventListener("submit",
+async function(e) {
+
+e.preventDefault();
+
+let formData =
+new FormData(this);
+
+let data = {
+
+name:
+formData.get("name"),
+
+status:
+formData.get("status")
+
+};
+
+let res =
+await fetch("/rsvp", {
+
+method: "POST",
+
+headers: {
+"Content-Type":
+"application/json"
+},
+
+body:
+JSON.stringify(data)
+
+});
+
+document
+.getElementById("message")
+.innerText =
+"Պահպանվեց 👍";
+
+});
+
+</script>
+
+</body>
+
+</html>
